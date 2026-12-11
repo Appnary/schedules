@@ -1,0 +1,17 @@
+name: Vigil auto scan
+
+# Keeps Vigil watching between visits: a scan is what sends the change alerts. The app scans each
+# paid store at most once a day and stops at a time budget, so a missed or late run costs nothing.
+on:
+  schedule:
+    - cron: '5,35 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: curl --fail --silent --show-error --max-time 120 -X POST https://cp.appnary.com/api/vigil/auto-scan

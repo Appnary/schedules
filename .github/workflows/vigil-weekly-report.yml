@@ -1,0 +1,16 @@
+name: Vigil weekly report
+
+# The app has no scheduler: this is the Monday call that sends opted-in stores their weekly summary.
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: curl --fail --silent --show-error --max-time 300 -X POST https://cp.appnary.com/api/vigil/weekly-report
